@@ -3,13 +3,21 @@ name: CI
 on:
   push:
     branches: [ "main" ]
-    paths:
-      - ".github/workflows/ruby_build_test.yml"
-      - "ruby/**"
-      - "rust/optify/**"
-      - "tests/**"
+    paths: &build_paths
+      - ".github/workflows/ci.yml"
+      - ".rspec"
+      - ".rubocop.yml"
+      - ".ruby-version"
+      - "bin/**"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - "lib/**"
+      - "Rakefile"
+      - "ruby-openai.gemspec"
+      - "spec/**"
   pull_request:
     branches: [ "main" ]
+    paths: *build_paths
     types: [ opened, synchronize, reopened, ready_for_review ]
 
 permissions:
